@@ -11,7 +11,6 @@ interface ServerOptions {
 export class Server {
   public readonly app = express();
 
-  private serverListener?: any;
   private readonly port: number;
 
   constructor({ port }: ServerOptions) {
@@ -19,7 +18,7 @@ export class Server {
     this.configure();
   }
 
-  public configure() {
+  private configure() {
     this.app.use(express.json());
     this.app.use(express.urlencoded({ extended: true }));
 
@@ -34,11 +33,8 @@ export class Server {
   }
 
   public async start() {
-    this.serverListener = this.app.listen(this.port, () => {
+    this.app.listen(this.port, () => {
       console.log(`Server listening on port ${this.port}`);
     });
-  }
-  public async close() {
-    this.serverListener.close();
   }
 }

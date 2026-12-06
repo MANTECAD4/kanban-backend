@@ -8,7 +8,8 @@ import {
 } from "../../fixtures";
 import { PostgresBoardRepository } from "../../../src/infraestructure/repositories/postgres-board.repository";
 import { BoardEntity } from "../../../src/domain/entities";
-import { UpdateBoardDto } from "../../../src/application/dtos";
+import { SubmitBoardDto } from "../../../src/application/dtos";
+import { IconColor } from "../../../src/application/dtos/shared";
 
 describe("Postgres Board Repository", async () => {
   let userId: number;
@@ -60,16 +61,16 @@ describe("Postgres Board Repository", async () => {
       await postgresBoardRepository.create(userId, mockBoardData2);
       await postgresBoardRepository.create(userId, mockBoardData3);
 
-      const boards = await postgresBoardRepository.getAll(userId);
+      const boards = await postgresBoardRepository.getAllByUser(userId);
       expect(boards).toHaveLength(3);
     });
 
     test(`'getByUserAndBoardName' returns a board entity if user has a board with specified name in their collection`, async () => {
       await postgresBoardRepository.create(userId, mockBoardData1);
 
-      const existingBoard = await postgresBoardRepository.getByUserAndBoardName(
+      const existingBoard = await postgresBoardRepository.checkRelation(
         userId,
-        mockBoardData1.name,
+        mockBoardData1.slug,
       );
       expect(existingBoard).toBeInstanceOf(BoardEntity);
     });
@@ -86,7 +87,13 @@ describe("Postgres Board Repository", async () => {
     });
 
     test(`'update' modifies the stored board & returns a board entity showing made changes`, async () => {
-      const newData: UpdateBoardDto = { name: "new name uwu" };
+      const newData: SubmitBoardDto = {
+        name: "New Name",
+        slug: "new-name",
+        description: "some description",
+        icon: "tag",
+        iconColor: IconColor.GREEN,
+      };
 
       const { id: boardId } = await postgresBoardRepository.create(
         userId,
@@ -130,9 +137,9 @@ describe("Postgres Board Repository", async () => {
       expect(relationExists).toBeNull();
     });
     test(`'getByUserAndBoardName' returns null if user doesn't have a board with specified name in their collection`, async () => {
-      const existingBoard = await postgresBoardRepository.getByUserAndBoardName(
+      const existingBoard = await postgresBoardRepository.checkCollection(
         userId,
-        mockBoardData1.name,
+        mockBoardData1.slug,
       );
       expect(existingBoard).toBeNull();
     });

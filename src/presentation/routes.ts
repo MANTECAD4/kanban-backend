@@ -8,7 +8,6 @@ import { SubtaskRoutes } from "./subtask/routes";
 
 import { AuthMiddlewares } from "./auth/middlewares";
 import { UserRoutes } from "./user/routes";
-import { ProjectRoutes } from "./project/routes";
 import { AttachmentRoutes } from "./attachment/routes";
 import { SeedController } from "./shared/seed/controller";
 
@@ -21,7 +20,6 @@ export class AppRoutes {
     private readonly taskRouter: TaskRoutes,
     private readonly subtaskRouter: SubtaskRoutes,
     private readonly userRouter: UserRoutes,
-    private readonly projectRouter: ProjectRoutes,
     private readonly attatchmentRouter: AttachmentRoutes,
     private readonly seedController: SeedController,
   ) {}
@@ -57,11 +55,6 @@ export class AppRoutes {
     );
 
     router.use("/api/users", this.userRouter.routes);
-    router.use(
-      "/api/projects",
-      [this.authMiddlewares.validateAccessToken],
-      this.projectRouter.routes,
-    );
 
     router.use(
       "/api/attachments",

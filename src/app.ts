@@ -29,12 +29,14 @@ import {
   LogoutUseCase,
   RegisterUserUseCase,
 } from "./application/use-cases/auth/";
+
 import {
   CreateBoardUseCase,
   DeleteBoardUseCase,
   GetBoardsUseCase,
   UpdateBoardUseCase,
 } from "./application/use-cases/board";
+
 import {
   CreateCategoryUseCase,
   DeleteCategoryUseCase,
@@ -66,23 +68,14 @@ import { CategoryController } from "./presentation/category/controller";
 import { TaskController } from "./presentation/task/controller";
 import { SubtaskController } from "./presentation/subtask/controller";
 import { UserController } from "./presentation/user/controller";
-import { ProjectController } from "./presentation/project/controller";
 
 import { AppRoutes } from "./presentation/routes";
 import { AuthRoutes } from "./presentation/auth/routes";
 import { BoardsRoutes } from "./presentation/board/routes";
 import { CategoryRoutes } from "./presentation/category/routes";
 import { TaskRoutes } from "./presentation/task/routes";
-import { ProjectRoutes } from "./presentation/project/routes";
 import { SubtaskRoutes } from "./presentation/subtask/routes";
 import { UserRoutes } from "./presentation/user/routes";
-import { CreateProjectUseCase } from "./application/use-cases/project/create-project.use-case";
-import { PostgresProjectRepository } from "./infraestructure/repositories/postgres-project.repository";
-import { ProjectMiddlewares } from "./presentation/project/middlewares";
-import { GetUserProjectsUseCase } from "./application/use-cases/project/get-user-projects.use-case";
-import { GetProjectBySlugUseCase } from "./application/use-cases/project/get-project-by-slug.use-case";
-import { UpdateProjectUseCase } from "./application/use-cases/project/update-project.use-case";
-import { DeleteProjectUseCase } from "./application/use-cases/project/delete-project.use-case";
 import { GetBoardBySlugUseCase } from "./application/use-cases/board/get-board-by-slug.use-case";
 import { UpdateCategoryOrderUseCase } from "./application/use-cases/category/update-category-border.use-case";
 import { GetTaskBySlugUseCase } from "./application/use-cases/task/get-task-by-slug.use-case";
@@ -121,7 +114,6 @@ function main() {
   const taskRepository = new PostgresTaskRepository();
   const subtaskRepository = new PostgresSubtaskRepository();
   const refreshTokenRepository = new PostgresRefreshTokenRepository();
-  const projectRepository = new PostgresProjectRepository();
   const attachmentRepository = new PostgresAttachmentRepository();
   const cloudAttachmentRepository = new SupabaseAttachmentRepository();
 
@@ -158,7 +150,6 @@ function main() {
   const categoryMiddlewares = new CategoryMiddlewares({ categoryRepository });
   const taskMiddlewares = new TaskMiddlewares({ taskRepository });
   const subtaskMiddlewares = new SubtaskMiddlewares({ subtaskRepository });
-  const projectMiddlewares = new ProjectMiddlewares({ projectRepository });
   const attatchmentMiddlewares = new AttachmentMiddlewares({
     attachmentRepository,
   });
@@ -287,24 +278,6 @@ function main() {
 
   const deleteTaskUsecase = new DeleteTaskUseCase({ taskRepository });
 
-  // PROJECTS
-
-  const createProjectUseCase = new CreateProjectUseCase({
-    projectRepository,
-  });
-
-  const getUserProjectsUseCase = new GetUserProjectsUseCase({
-    projectRepository,
-  });
-
-  const getProjectBySlugUseCase = new GetProjectBySlugUseCase({
-    projectRepository,
-  });
-
-  const updateProjectUseCase = new UpdateProjectUseCase({ projectRepository });
-
-  const deleteProjectUseCase = new DeleteProjectUseCase({ projectRepository });
-
   // !Attachments
   const uploadAttachmentUseCase = new UploadAttachmentUseCase({
     attachmentRepository,
@@ -368,14 +341,6 @@ function main() {
     getUserInfoUseCase,
   });
 
-  const projectController = new ProjectController(
-    createProjectUseCase,
-    getUserProjectsUseCase,
-    getProjectBySlugUseCase,
-    updateProjectUseCase,
-    deleteProjectUseCase,
-  );
-
   const attatchmentController = new AttachmentController(
     uploadAttachmentUseCase,
     getAttachmentsUseCase,
@@ -413,11 +378,6 @@ function main() {
     authMiddlewares,
   });
 
-  const projectRoutes = new ProjectRoutes({
-    controller: projectController,
-    projectMiddlewares,
-  });
-
   const attatchmentRouter = new AttachmentRoutes({
     controller: attatchmentController,
     attachmentMiddlewares: attatchmentMiddlewares,
@@ -434,7 +394,6 @@ function main() {
     taskRouter,
     subtaskRouter,
     userRouter,
-    projectRoutes,
     attatchmentRouter,
     seedController,
   );

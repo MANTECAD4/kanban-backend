@@ -34,11 +34,11 @@ export class PostgresBoardRepository implements BoardRepository {
   };
 
   public checkCollection = async (
-    projectId: number,
+    userId: number,
     slug: string,
   ): Promise<null | BoardEntity> => {
     const board = await prisma.board.findFirst({
-      where: { slug, project_id: projectId },
+      where: { slug, user_id: userId },
     });
 
     return board ? BoardEntity.fromObject(board) : null;

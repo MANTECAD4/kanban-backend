@@ -1,10 +1,6 @@
-import {
-  SubmitTaskDto,
-  TasksMetaByPriorityDto,
-  UpcomingTaskDto,
-} from "../../application/dtos";
+import { SubmitTaskDto, UpcomingTaskDto } from "../../application/dtos";
 import { prisma } from "../../data/init-postgres";
-import { TaskEntity, TaskPriority } from "../../domain/entities";
+import { TaskEntity } from "../../domain/entities";
 import { SubtaskEntity } from "../../domain/entities/subtask.entity";
 import { TaskRepository } from "../../domain/repositories";
 

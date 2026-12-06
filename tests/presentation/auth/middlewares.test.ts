@@ -17,10 +17,12 @@ import {
   HasherService,
   RefreshTokenPersistencyService,
 } from "../../../src/domain/services";
+import { UserRepository } from "../../../src/domain/repositories";
 
 describe("Auth Middlewares", () => {
   test("should have login data validation, register data validation & validate access token middlewares", () => {
     const authMiddlewares = new AuthMiddlewares({
+      userRepository: {} as UserRepository,
       refreshTokenPersistencyService: {} as RefreshTokenPersistencyService,
       softHashService: {} as HasherService,
       tokenProvider: {} as TokenProvider,
@@ -37,6 +39,7 @@ describe("Auth Middlewares", () => {
   describe("Login Data Validation Middleware", () => {
     test("should store validated data into 'validatedBody' property inside Request", () => {
       const authMiddlewares = new AuthMiddlewares({
+        userRepository: {} as UserRepository,
         refreshTokenPersistencyService: {} as RefreshTokenPersistencyService,
         softHashService: {} as HasherService,
         tokenProvider: {} as TokenProvider,
@@ -81,6 +84,7 @@ describe("Auth Middlewares", () => {
       const mockNextFn = vi.fn();
 
       const authMiddlewares = new AuthMiddlewares({
+        userRepository: {} as UserRepository,
         refreshTokenPersistencyService: {} as RefreshTokenPersistencyService,
         softHashService: {} as HasherService,
         tokenProvider: {} as TokenProvider,
@@ -101,6 +105,7 @@ describe("Auth Middlewares", () => {
   describe("Register Data Validation Middleware", () => {
     test("should store validated data into 'validatedBody' property inside Request", () => {
       const authMiddlewares = new AuthMiddlewares({
+        userRepository: {} as UserRepository,
         refreshTokenPersistencyService: {} as RefreshTokenPersistencyService,
         softHashService: {} as HasherService,
         tokenProvider: {} as TokenProvider,
@@ -143,6 +148,7 @@ describe("Auth Middlewares", () => {
       const mockNextFn = vi.fn();
 
       const authMiddlewares = new AuthMiddlewares({
+        userRepository: {} as UserRepository,
         refreshTokenPersistencyService: {} as RefreshTokenPersistencyService,
         softHashService: {} as HasherService,
         tokenProvider: {} as TokenProvider,
@@ -200,6 +206,7 @@ describe("Auth Middlewares", () => {
         } as unknown as Request;
 
         const authMiddlewares = new AuthMiddlewares({
+          userRepository: {} as UserRepository,
           tokenProvider: mockTokenProvider,
           refreshTokenPersistencyService: {} as RefreshTokenPersistencyService,
           softHashService: {} as HasherService,

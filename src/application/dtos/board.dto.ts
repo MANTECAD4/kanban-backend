@@ -1,5 +1,5 @@
 import z from "zod";
-import { IconColor } from "./project.dto";
+import { IconColor } from "./shared";
 
 export const SubmitBoardSchema = z.object({
   name: z
